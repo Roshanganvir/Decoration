@@ -1,0 +1,288 @@
+/* =============================================
+   SHINU BALLOONS & FLOWERS - PREMIUM CSS
+   ============================================= */
+
+
+
+:root {
+  --rose: #C8365E;
+  --rose-light: #E8789A;
+  --rose-dark: #8B1A3A;
+  --gold: #C9962A;
+  --gold-light: #E8C96A;
+  --gold-dark: #8B6914;
+  --cream: #FDF6F0;
+  --blush: #F9E8EC;
+  --white: #FFFFFF;
+  --dark: #1A0A10;
+  --text-muted: #9A6070;
+  --shadow-rose: rgba(200, 54, 94, 0.3);
+  --shadow-gold: rgba(201, 150, 42, 0.3);
+  --gradient-main: linear-gradient(135deg, #C8365E 0%, #8B1A3A 50%, #C9962A 100%);
+  --gradient-soft: linear-gradient(135deg, #FDF6F0 0%, #F9E8EC 100%);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--blush); }
+::-webkit-scrollbar-thumb { background: var(--gradient-main); border-radius: 3px; }
+
+/* ===== FLOATING PETALS ===== */
+.petals-container {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none; z-index: 9999;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  top: -50px;
+  font-size: 1.2rem;
+  animation: petalFall linear infinite;
+  opacity: 0.7;
+}
+@keyframes petalFall {
+  0% { transform: translateY(-50px) rotate(0deg) translateX(0); opacity: 0.8; }
+  50% { transform: translateY(50vh) rotate(180deg) translateX(30px); opacity: 0.5; }
+  100% { transform: translateY(110vh) rotate(360deg) translateX(-20px); opacity: 0; }
+}
+
+/* ===== LOGO ===== */
+.logo-wrap {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+.logo-circle {
+  width: 45px; height: 45px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  animation: logoSpin 20s linear infinite;
+}
+@keyframes logoSpin {
+  0%, 100% { border-color: var(--gold); box-shadow: 0 0 10px var(--shadow-gold); }
+  50% { border-color: var(--rose); box-shadow: 0 0 10px var(--shadow-rose); }
+}
+.logo-text-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.6rem;
+  color: var(--rose-dark);
+  line-height: 1;
+}
+.logo-text-sub {
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  color: var(--gold-dark);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ===== SECTION SHARED ===== */
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.section-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  color: var(--rose-dark);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  em { font-style: italic; color: var(--gold-dark); }
+}
+.section-divider {
+  display: flex; align-items: center; justify-content: center; gap: 15px;
+  margin: 1rem 0;
+}
+.section-divider-line {
+  width: 60px; height: 1px;
+  background: var(--gradient-main);
+}
+
+/* ===== BUTTONS ===== */
+.btn-primary {
+  background: var(--gradient-main);
+  color: white;
+  padding: 16px 36px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+  box-shadow: 0 8px 30px var(--shadow-rose);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: inline-flex; align-items: center; gap: 8px;
+  &:hover { transform: translateY(-3px); box-shadow: 0 15px 40px var(--shadow-rose); }
+}
+.btn-outline {
+  background: transparent;
+  color: var(--rose-dark);
+  padding: 15px 32px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 500;
+  border: 1.5px solid var(--rose);
+  transition: all 0.3s;
+  display: inline-flex; align-items: center; gap: 8px;
+  &:hover { background: var(--rose); color: white; transform: translateY(-3px); }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  &.visible { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  background: var(--gradient-main);
+  color: white;
+  padding: 16px 28px;
+  border-radius: 14px;
+  font-size: 0.82rem;
+  box-shadow: 0 10px 40px var(--shadow-rose);
+  z-index: 9999;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s ease;
+  &.show { transform: translateY(0); opacity: 1; }
+}
+// ── Floating Action Buttons ──────────────────────
+.float-wrap {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+  z-index: 9998;
+}
+
+.float-btn {
+  display: flex;
+  align-items: center;
+  border-radius: 50px;
+  overflow: hidden;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+
+    .float-label { max-width: 130px; opacity: 1; }
+  }
+  &:active { transform: scale(0.97); }
+}
+
+.float-icon {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    animation: floatRing 2.5s ease-out infinite;
+  }
+}
+
+.float-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.3s ease;
+}
+
+// ── WhatsApp ─────────────────────────────────────
+.btn-wa {
+  background: #e8fdf0;
+  flex-direction: row-reverse;
+
+  .float-icon {
+    background: #25D366;
+    &::after { border: 2px solid rgba(37, 211, 102, 0.5); }
+  }
+  .float-label {
+    color: #1a7a40;
+    padding-left: 16px;
+  }
+}
+
+// ── Call ─────────────────────────────────────────
+.btn-call {
+  background: #fce8ef;
+  flex-direction: row-reverse;
+
+  .float-icon {
+    background: linear-gradient(135deg, #c8365e, #e87b9a);
+    &::after { border: 2px solid rgba(200, 54, 94, 0.4); }
+  }
+  .float-label {
+    color: #8b1a3a;
+    padding-left: 16px;
+  }
+}
+
+// ── Pulse ring animation ──────────────────────────
+@keyframes floatRing {
+  0%   { transform: scale(1);    opacity: 0.8; }
+  70%  { transform: scale(1.55); opacity: 0;   }
+  100% { transform: scale(1.55); opacity: 0;   }
+}
+
+// ── Mobile ───────────────────────────────────────
+@media (max-width: 480px) {
+  .float-wrap { bottom: 20px; right: 16px; }
+  .float-label { display: none; }
+  .float-icon { width: 48px; height: 48px; }
+}

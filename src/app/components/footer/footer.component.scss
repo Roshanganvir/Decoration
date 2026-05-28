@@ -1,0 +1,38 @@
+#footer {
+  background: var(--dark); padding: 4rem 5% 2rem;
+  position: relative; overflow: hidden;
+  &::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--gradient-main);
+  }
+}
+.logo-text-main { color: var(--cream); }
+.logo-text-sub { color: var(--gold-light); }
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem;
+}
+.footer-tagline {
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: 0.95rem; color: rgba(255,255,255,0.5); margin-top: 1rem; line-height: 1.7;
+}
+.footer-heading {
+  font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 1.2rem;
+}
+.footer-links {
+  list-style: none; display: flex; flex-direction: column; gap: 0.7rem;
+  a {
+    font-size: 0.82rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s;
+    &:hover { color: var(--rose-light); }
+  }
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy { font-size: 0.72rem; color: rgba(255,255,255,0.3); }
+.footer-heart {
+  font-size: 0.72rem; color: rgba(255,255,255,0.3);
+  span { color: var(--rose-light); }
+}
+@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; } }

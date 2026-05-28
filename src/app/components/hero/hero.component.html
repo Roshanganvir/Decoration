@@ -1,0 +1,55 @@
+<section id="hero">
+  <div class="hero-bg"></div>
+  <canvas #bokehCanvas class="bokeh-canvas"></canvas> <!-- ADD THIS -->
+
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Premium Event Decoration
+    </div>
+    <h1 class="hero-title">
+      We Decorate<br>
+      <em class="hero-title-accent">Your Moments</em>
+    </h1>
+    <p class="hero-subtitle">Balloons · Flowers · Events</p>
+    <p class="hero-tagline">
+      "We decorate your moments,<br>
+      you will always cherish 🤍"
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">✨ Book Your Event</a>
+      <a href="#gallery" class="btn-outline">🎉 View Gallery</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="balloons-float">🎈</div>
+      <div class="hero-logo-big">Shinu</div>
+      <div class="hero-logo-tagline">Balloons Flowers</div>
+      <div class="hero-logo-tagline decoration-events">DECORATION AND EVENTS</div>
+      <div class="hero-logo-divider">
+        <div class="hero-logo-divider-line"></div>
+        <span class="hero-logo-divider-icon">🌸</span>
+        <div class="hero-logo-divider-line"></div>
+      </div>
+      <p class="hero-card-tagline">"We decorate your moments,<br>you will always cherish 🤍"</p>
+      <div class="hero-stats">
+        <div class="stat" *ngFor="let s of stats">
+          <div class="stat-num">{{ s.current }}{{ s.suffix }}</div>
+          <div class="stat-label">{{ s.label }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>

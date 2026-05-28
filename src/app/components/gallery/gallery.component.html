@@ -1,0 +1,42 @@
+<section id="gallery">
+  <div class="section-header reveal">
+    <div class="section-badge">📸 Our Work</div>
+    <h2 class="section-title">Moments We've <em>Decorated</em></h2>
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <span>🎈</span>
+      <div class="section-divider-line"></div>
+    </div>
+  </div>
+
+  <div class="gallery-grid reveal">
+    <div class="gallery-item" [class]="'gallery-item-' + (i+1)" *ngFor="let item of items; let i = index"
+      (click)="openModal(item.videoUrl)">
+
+      <!-- Video preview (hover to play) -->
+      <video class="gallery-thumb" [src]="item.videoUrl" muted loop playsinline preload="metadata" #previewVid
+        (mouseenter)="previewVid.play()" (mouseleave)="previewVid.pause(); previewVid.currentTime = 0">
+      </video>
+
+      <!-- Play button -->
+      <div class="play-btn" aria-label="Play video">
+        <svg viewBox="0 0 24 24" fill="white" width="28" height="28">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </div>
+
+      <!-- Label overlay -->
+      <div class="gallery-overlay">
+        <span class="gallery-overlay-text">{{ item.label }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Modal -->
+  <div class="video-modal" *ngIf="activeVideo" (click)="closeModal()">
+    <div class="modal-inner" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeModal()">✕</button>
+      <video [src]="activeVideo" autoplay controls playsinline></video>
+    </div>
+  </div>
+</section>

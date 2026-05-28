@@ -1,0 +1,18 @@
+<section id="why-us">
+  <div class="section-header reveal">
+    <div class="section-badge">🏆 Why Choose Us</div>
+    <h2 class="section-title white">The Shinu <em class="gold">Difference</em></h2>
+    <div class="section-divider">
+      <div class="section-divider-line gold-line"></div>
+      <span>✨</span>
+      <div class="section-divider-line gold-line"></div>
+    </div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal" *ngFor="let r of reasons; let i = index" [style.transition-delay]="i * 0.12 + 's'">
+      <div class="why-icon">{{ r.icon }}</div>
+      <div class="why-title">{{ r.title }}</div>
+      <p class="why-desc">{{ r.desc }}</p>
+    </div>
+  </div>
+</section>

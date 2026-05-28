@@ -1,0 +1,22 @@
+<section id="services">
+  <div class="section-header reveal">
+    <div class="section-badge">✨ What We Offer</div>
+    <h2 class="section-title">Our <em>Premium</em> Services</h2>
+    <div class="section-divider">
+      <div class="section-divider-line"></div>
+      <span>🌸</span>
+      <div class="section-divider-line"></div>
+    </div>
+    <p class="section-desc">From intimate gatherings to grand celebrations — we bring beauty, warmth, and artistry to every event.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal" *ngFor="let s of services; let i = index" [style.transition-delay]="i * 0.1 + 's'">
+      <span class="service-icon">{{ s.icon }}</span>
+      <div class="service-name">{{ s.name }}</div>
+      <p class="service-desc">{{ s.desc }}</p>
+      <div class="service-tags">
+        <span class="service-tag" *ngFor="let tag of s.tags">{{ tag }}</span>
+      </div>
+    </div>
+  </div>
+</section>
