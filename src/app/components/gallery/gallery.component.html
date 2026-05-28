@@ -10,7 +10,7 @@
   </div>
 
   <div class="gallery-grid reveal">
-    <div class="gallery-item" [class]="'gallery-item-' + (i+1)" *ngFor="let item of items; let i = index"
+    <div class="gallery-item" [ngClass]="'gallery-item-' + (i + 1)" *ngFor="let item of items; let i = index"
       (click)="openModal(item.videoUrl)">
 
       <!-- Video preview (hover to play) -->

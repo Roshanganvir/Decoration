@@ -286,3 +286,23 @@ body {
   .float-label { display: none; }
   .float-icon { width: 48px; height: 48px; }
 }
+html,
+body{
+  overflow-x: hidden;
+}
+
+*{
+  box-sizing: border-box;
+}
+
+html,
+body{
+  overflow-x: hidden;
+  width: 100%;
+}
+
+img,
+video{
+  max-width: 100%;
+  height: auto;
+}

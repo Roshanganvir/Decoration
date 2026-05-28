@@ -154,3 +154,136 @@
 .hero-content,
 .hero-visual,
 .scroll-indicator { position: relative; z-index: 2; }  // content hamesha upar
+
+
+/* ================= TABLET ================= */
+
+@media (max-width: 1024px){
+
+  #hero{
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 120px 2rem 4rem;
+    text-align: center;
+  }
+
+  .hero-content{
+    padding-right: 0;
+  }
+
+  .hero-actions{
+    justify-content: center;
+  }
+
+  .hero-visual{
+    display: flex;
+  }
+
+  .hero-card{
+    max-width: 500px;
+    margin: auto;
+  }
+
+  .scroll-indicator{
+    display: none;
+  }
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px){
+
+  #hero{
+    min-height: auto;
+    padding: 110px 1rem 4rem;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .hero-content{
+    text-align: center;
+  }
+
+  .hero-title{
+    font-size: 3rem;
+    line-height: 1.1;
+  }
+
+  .hero-subtitle{
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+  }
+
+  .hero-tagline{
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  .hero-actions{
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-actions a,
+  .hero-actions button{
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .hero-visual{
+    display: none;
+  }
+
+  .hero-orb-1{
+    width: 280px;
+    height: 280px;
+    top: -80px;
+    right: -120px;
+  }
+
+  .hero-orb-2{
+    width: 220px;
+    height: 220px;
+    left: -50px;
+    bottom: -50px;
+  }
+
+  .scroll-indicator{
+    display: none;
+  }
+
+}
+
+
+/* ================= EXTRA SMALL MOBILE ================= */
+
+@media (max-width: 480px){
+
+  #hero{
+    padding: 100px 0.8rem 3rem;
+  }
+
+  .hero-title{
+    font-size: 2.4rem;
+  }
+
+  .hero-badge{
+    font-size: 0.55rem;
+    letter-spacing: 2px;
+    padding: 7px 14px;
+  }
+
+  .hero-tagline{
+    font-size: 1rem;
+  }
+
+  .hero-subtitle{
+    font-size: 0.58rem;
+    letter-spacing: 2px;
+  }
+
+}
