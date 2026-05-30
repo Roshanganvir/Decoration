@@ -9,34 +9,30 @@
     </div>
   </div>
 
-  <div class="gallery-grid reveal">
-    <div class="gallery-item" [ngClass]="'gallery-item-' + (i + 1)" *ngFor="let item of items; let i = index"
-      (click)="openModal(item.videoUrl)">
+  <!-- Category Filter Tabs -->
+  <div class="gallery-tabs reveal">
+    <button *ngFor="let cat of categories" class="gallery-tab" [class.active]="activeCategory === cat.id"
+      (click)="setCategory(cat.id)">
+      {{ cat.label }}
+    </button>
+  </div>
 
-      <!-- Video preview (hover to play) -->
-      <video class="gallery-thumb" [src]="item.videoUrl" muted loop playsinline preload="metadata" #previewVid
-        (mouseenter)="previewVid.play()" (mouseleave)="previewVid.pause(); previewVid.currentTime = 0">
-      </video>
-
-      <!-- Play button -->
-      <div class="play-btn" aria-label="Play video">
-        <svg viewBox="0 0 24 24" fill="white" width="28" height="28">
-          <path d="M8 5v14l11-7z" />
-        </svg>
-      </div>
-
-      <!-- Label overlay -->
-      <div class="gallery-overlay">
-        <span class="gallery-overlay-text">{{ item.label }}</span>
+  <!-- Photo Grid -->
+  <div class="gallery-grid">
+    <div class="gallery-card" *ngFor="let item of filteredItems" (click)="openLightbox(item.src)">
+      <img [src]="item.src" [alt]="item.label" loading="lazy" />
+      <div class="gallery-card-overlay">
+        <span class="gallery-card-label">{{ item.label }}</span>
+        <span class="gallery-card-icon">🔍</span>
       </div>
     </div>
   </div>
 
-  <!-- Video Modal -->
-  <div class="video-modal" *ngIf="activeVideo" (click)="closeModal()">
-    <div class="modal-inner" (click)="$event.stopPropagation()">
-      <button class="modal-close" (click)="closeModal()">✕</button>
-      <video [src]="activeVideo" autoplay controls playsinline></video>
+  <!-- Lightbox -->
+  <div class="lightbox" *ngIf="lightboxImg" (click)="closeLightbox()">
+    <div class="lightbox-inner" (click)="$event.stopPropagation()">
+      <button class="lightbox-close" (click)="closeLightbox()">✕</button>
+      <img [src]="lightboxImg" alt="Gallery Image" />
     </div>
   </div>
 </section>
